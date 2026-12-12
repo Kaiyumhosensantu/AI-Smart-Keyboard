@@ -19,9 +19,12 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          api-level: 34
+          build-tools: 34.0.0
 
       - name: Setup Gradle & Build Debug APK
-        uses: gradle/actions/setup-gradle@v3
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.4'
           arguments: assembleDebug --stacktrace
@@ -32,4 +35,3 @@ jobs:
         with:
           name: AI-Smart-Keyboard-APK
           path: "**/*.apk"
-
